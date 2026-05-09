@@ -5,7 +5,8 @@ SELECT
     p.product_id,
     p.product_name,
     o.quantity,
-    o.order_date
+    o.order_date,
+    {{get_date_parts('CURRENT_DATE()')}} as date_extract
 FROM
     Raw.orders o
 JOIN
